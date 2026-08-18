@@ -1,0 +1,32 @@
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp_uint8
+elapsed time: 309.273ms
+avg queue size = 532721
+n_iters = 31
+distances = 0 4.45565 32.8331 37.78 35.3971 29.8094 31.1125 31.8802 39.2753 34.3354 31.9819 27.9808 20.4284 29.997 38.8991 49.2539 15.4602 34.3522 1.98029 22.801 27.9713 37.5819 43.3997 32.8956 33.1699 64.0691 37.7892 42.4726 22.4467 16.3374 37.9147 37.0068 31.6588 44.9523 29.7044 78.7165 26.2388 45.8652 1.98029 34.3564 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1_v2_uint8/calculated_distances.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp_uint4
+elapsed time: 185.546ms
+avg queue size = 415639
+n_iters = 24
+distances = 0 8.39162 50.762 33.7205 50.5678 8.39162 42.0416 58.9284 16.7832 49.083 42.2855 42.1459 49.0555 30.5076 50.9602 58.7413 33.3712 49.985 33.3712 33.7481 16.7491 50.6198 67.6298 50.3497 25.1749 33.5665 47.3701 8.39162 50.796 58.783 8.39162 50.5711 50.9937 33.5665 50.3127 75.5246 58.5438 73.6446 50.3497 67.3026 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1_v2/calculated_distances.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp
+elapsed time: 349.41ms
+avg queue size = 603665
+n_iters = 29
+distances = 0 35.6446 36.8803 32.4647 37.377 13.5062 36.9341 43.8027 25.6349 29.6713 43.3625 26.7314 28.3159 18.5888 44.4444 44.4029 37.1344 41.8545 13.4784 37.1485 26.6202 33.6414 56.3932 50.7867 26.2544 9.45304 38.5809 52.9737 10.6458 48.7176 6.8592 6.65471 39.801 47.1227 37.9237 49.0646 36.2678 47.4841 38.1931 46.3882 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1/calculated_distances.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python calculate_metrics.py 
+
+--- UINT8 vs FP32 ---
+MAE:  27.6341
+MSE:  1521.9977
+MAPE: 31.08%
+
+--- UINT4 vs FP32 ---
+MAE:  32.1375
+MSE:  1801.8582
+MAPE: 42.51%

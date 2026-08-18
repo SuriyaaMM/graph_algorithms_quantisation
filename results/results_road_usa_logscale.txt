@@ -1,0 +1,26 @@
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp && ./sssp_uint4 && ./sssp_uint8
+elapsed time: 21766.1ms
+avg queue size = 428990
+n_iters = 6827
+distances = 0 209.001 59197.9 16120.9 59712.8 59587.6 62298.4 62393.2 60582.8 59133.4 59193.2 58822.3 1211.63 58510.3 58514.2 60448 61194.4 61713.1 59010.2 57295.8 54084.9 54832.7 51041.7 48840 51599.2 57168.3 56654.4 56516.2 56014.6 54629.1 10872.2 11051.1 54254.3 54371.2 51701.5 48599.5 47665.7 10618.5 11566.3 47387.4 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/road_usa_logscale/calculated_distances.bin
+elapsed time: 21002.5ms
+avg queue size = 445507
+n_iters = 6793
+distances = 0 228.758 59248.1 16369.1 59927.2 59781.3 62593.4 62674.8 60767.1 59183.6 59248.1 58941.6 1232.16 58639.2 58643.7 60656.1 61402.5 61949.8 59195 57394.6 54203.7 55322.6 51405.8 48865.8 52079.9 57250.4 56707.5 56554.9 56141 54758.8 10766.1 10946.5 54360.1 54427.5 52060.7 48647.1 47985.2 10766.5 11714.3 47706.9 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/road_usa_logscale/calculated_distances_uint4.bin
+elapsed time: 20975.7ms
+avg queue size = 425931
+n_iters = 6826
+distances = 0 211.193 59211.8 16108.8 59719.8 59595.5 62322.1 62417.2 60613.8 59147.3 59206.7 58839.9 1213.75 58528.7 58532.6 60453.9 61200.3 61719.3 59042.8 57329.7 54111.9 54837.2 51064.7 48853.5 51628.4 57203.5 56686.7 56549.6 56042.8 54653.7 10866.7 11047.1 54281.5 54398.4 51716.9 48611.9 47682.1 10596.9 11544.6 47403.8 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/road_usa_logscale/calculated_distances_uint8.bin
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python calculate_metrics.py 
+--- UINT8 vs FP32 ---
+MAE:  97.9410
+MSE:  15112.9307
+MAPE: 0.01%
+
+--- UINT4 vs FP32 ---
+MAE:  9750.4004
+MSE:  117802928.0000
+MAPE: 0.77%

@@ -1,0 +1,31 @@
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp_uint8
+elapsed time: 435.661ms
+avg queue size = 580797
+n_iters = 41
+distances = 0 190.281 24.0192 48.6799 136.69 218.513 232.319 177.029 113.016 116.128 201.264 194.046 163.122 90.9372 58.8772 169.877 250.47 90.9372 274.979 162.503 224.178 262.691 98.6599 156.579197.4 518.087 199.982 474.921 216.935 237.693 24.0192 223.969 165.323 320.892 228.802 292.501 233.974 33.2778 203.088 241.841 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1_logscale/calculated_distances_uint8.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp_uint4
+elapsed time: 416.597ms
+avg queue size = 562693
+n_iters = 41
+distances = 0 196.181 25.3605 40.2487 160.892 215.99 241.745 193.327 101.377 101.377 211.636 196.491 184.662 101.377 63.8773 160.892 278.469 101.377 285.157 159.115 220.832 239.967 101.377 160.892 205.343 462.753 188.884 454.533 255.346 248.035 25.3605 233.669 160.892 324.979 238.116 255.346 234.458 40.2487 224.628 255.346 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1_logscale/calculated_distances_uint4.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp
+elapsed time: 442.315ms
+avg queue size = 568551
+n_iters = 41
+distances = 0 190.836 24.0633 48.6611 134.878 218.173 231.896 177.674 111.924 117.633 201.938 194.531 164.169 91.7021 58.7769 170.461 248.948 92.1624 274.599 162.041 224.212 263.846 98.6724 156.615 199.435 517.675 199.575 474.637 218.135 239.279 23.8413 224.3 166.759 321.358 228.737 295.592 233.103 33.3728 204.218 239.022 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1_logscale/calculated_distances.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python calculate_metrics.py 
+--- UINT8 vs FP32 ---
+MAE:  1.9398
+MSE:  9.0767
+MAPE: 0.30%
+
+--- UINT4 vs FP32 ---
+MAE:  31.9754
+MSE:  2466.2957
+MAPE: 4.89%

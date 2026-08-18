@@ -1,0 +1,29 @@
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp && ./sssp_uint4 && ./sssp_uint8
+elapsed time: 1405.46ms
+avg queue size = 510189
+n_iters = 30
+distances = 0 314.074 176.476 288.53 342.621 320.704 303.693 231.771 301.919 356.818 142.935 758.149 249.637 330.888 372.889 355.969 389.24 328.71 372.797 298.37 348.522 345.259 407.841 322.715 367.847 320.624 329.082 349.305 351.745 301.187 347.007 337.4 301.13 501.659 365.524 317.208 340.152 298.603 323.363 344.363 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-orkut_symmetric/calculated_distances.bin
+
+elapsed time: 494.523ms
+avg queue size = 531596
+n_iters = 14
+distances = 0 470.408 204.405 339.313 408.81 607.76 272.54 271.53 265.247 332.923 136.27 749.484 270.451 676.639 677.491 604.265 677.015 611.718 536.93 536.392 604.565 740.466 678.278 540.714 677.427 536.392 604.63 611.036 675.565 608.698 670.979 674.698 543.509 811.176 671.971 604.981 610.08 536.182 604.53 543.143 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-orkut_symmetric/calculated_distances_uint4.bin
+
+elapsed time: 1034.84ms
+avg queue size = 552402
+n_iters = 26
+distances = 0 312.621 176.349 287.45 343.482 318.635 304.603 231.629 304.529 360.262 144.286 757.5 251.372 339.482 370.721 367.372 385.811 334.753 371.403 299.731 355.427 351.725 411.564 323.731 367.912 323.592 331.514 351.814 351.163 299.541 351.021 339.363 303.479 505.03 374.239 319.762 338.578 303.792 330.6 347.447 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-orkut_symmetric/calculated_distances_uint8.bin
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python calculate_metrics.py 
+--- UINT8 vs FP32 ---
+MAE:  4.3858
+MSE:  28.8835
+MAPE: 1.21%
+
+--- UINT4 vs FP32 ---
+MAE:  318.6895
+MSE:  104074.7422
+MAPE: 87.90%

@@ -1,0 +1,26 @@
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp && ./sssp_uint4 && ./sssp_uint8
+elapsed time: 2846.86ms
+avg queue size = 17396
+n_iters = 38900
+distances = 0 2.4678 532.681 569.487 1534.36 2508.63 843908 843840 844165 844972 845406 845628 845712 846448 846729 846288 845702 845137 844234 843263 842600 843053 842621 842594 842395 841603 840687 841114 841368 841596 841960 842466 843192 843791 844748 845500 846452 847134 847697 848505 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/asia_osm_logscale/calculated_distances.bin
+elapsed time: 2376.44ms
+avg queue size = 14715.4
+n_iters = 38889
+distances = 0 2.46152 438.743 478.813 1443.69 2417.96 849159 849101 849453 850287 850660 850882 851438 852174 852464 852361 851788 851223 850320 849349 848483 849080 848633 848611 848404 847607 846644 847030 847320 847549 847852 848358 849232 849749 850706 851458 852409 853092 853654 854462 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/asia_osm_logscale/calculated_distances_uint4.bin
+elapsed time: 2628.54ms
+avg queue size = 17151.3
+n_iters = 38901
+distances = 0 2.46152 537.64 574.577 1539.45 2513.72 844406 844338 844663 845475 845909 846130 846266 847002 847285 846844 846256 845691 844789 843817 843152 843610 843174 843148 842949 842153 841240 841669 841925 842153 842516 843023 843749 844353 845310 846062 847014 847696 848259 849067 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/asia_osm_logscale/calculated_distances_uint8.bin
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python calculate_metrics.py 
+--- UINT8 vs FP32 ---
+MAE:  462.1482
+MSE:  318253.7188
+MAPE: 0.01%
+
+--- UINT4 vs FP32 ---
+MAE:  50822.8984
+MSE:  4145518080.0000
+MAPE: 0.83%

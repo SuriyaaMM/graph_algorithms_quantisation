@@ -1,0 +1,58 @@
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python pack.py -m ../gunrock/datasets/soc-LiveJournal1/soc-LiveJournal1.mtx -o ./datasets/soc-LiveJournal1 --algorithm symmetric
+loading mtx toppolgy from ../gunrock/datasets/soc-LiveJournal1/soc-LiveJournal1.mtx
+graph loaded with vertices = 4847571 & edges = 68993773
+injecting random fp32 weights in range[1.0, 1024.0]
+exporting random weighted graph for gunrock in mtx format: datasets/soc-LiveJournal1/soc-LiveJournal1.mtx
+exported random weights to datasets/soc-LiveJournal1/soc-LiveJournal1.mtx
+quantising weights to uint8
+algorithm => symmetric
+quantising weights to uint4
+algorithm => symmetric
+packing weights uint8
+packing weights uint4
+exporting to csr (.bin) files
+exported offsets to datasets/soc-LiveJournal1/offsets.bin
+exported edges to datasets/soc-LiveJournal1/edges.bin
+exported weights to datasets/soc-LiveJournal1/weights.bin
+exporting quantised weights & scales
+summary
+----------------------------------------
+Original FP32 Size : 263.1904 MB
+Packed UINT8 Size  : 65.7976 MB
+Scales Size        : 18.4920 MB
+Memory Reduction   : ~3.12x
+----------------------------------------
+Packed UINT4 Size  : 32.8988 MB
+Scales Size        : 18.4920 MB
+Memory Reduction   : ~5.12x
+----------------------------------------
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp
+elapsed time: 466.996ms
+avg queue size = 593493
+n_iters = 37
+distances = 0 139.882 183.137 170.6 46.8247 184.261 102.534 234.11 43.3204 216.76 192.905 153.879 106.599 34.3123 265.182 88.6386 212.92 196.959 101.367 113.005 195.123 239.465 216.603 302.964 242.045 231.196 242.743 146.508 194.496 211.319 49.4742 44.8851 124.615 288.071 174.689 224.004 191.513 3.73062 207.105 199.565 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1/calculated_distances.bin
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp_uint8
+elapsed time: 408.106ms
+avg queue size = 572835
+n_iters = 38
+distances = 0 142.866 186.409 170.713 48.0473 186.29 103.687 242.04 44.048 218.184 186.741 151.411 108.118 36.0393 265.017 88.0961 211.827 196.214 99.6773 115.656 191.261 243.61 216.236 303.497 240.262 234.835 241.81 148.852 195.828 212.232 48.0524 44.048 126.758 287.766 171.744 222.479 199.345 4.00437 205.593 199.921 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1/calculated_distances_uint8.bin
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ ./sssp_uint4
+elapsed time: 190.089ms
+avg queue size = 496052
+n_iters = 21
+distances = 0 271.93 338.653 204.223 136.061 338.255 202.989 542.414 68.0743 474.636 400.937 270.833 136.149 68.0743 409.059 68.0743 266.223 204.223 130.762 335.177 204.223 403.646 204.223 608.908 272.297 537.828 406.682 131.031 266.223 204.223 68.0743 68.0743 336.763 453.658 471.778 471.964 204.223 68.0743 272.297 468.098 
+Successfully exported distances to /home/suriyaa/dev/graphResearchProject/quantisation/datasets/soc-LiveJournal1/calculated_distances_uint4.bin
+
+
+(torch) suriyaa@fedora:~/dev/graphResearchProject/quantisation$ python calculate_metrics.py 
+--- UINT8 vs FP32 ---
+MAE:  4.0124
+MSE:  25.5526
+MAPE: 0.95%
+
+--- UINT4 vs FP32 ---
+MAE:  290.5660
+MSE:  88615.4453
+MAPE: 69.87%
